@@ -1,1 +1,47 @@
-/* web-view 为原生组件，自动铺满页面 */
+.fallback {
+  min-height: 100vh;
+  padding: 48px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f3f1e8;
+  color: #1f241c;
+}
+
+.fallback-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.fallback-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666960;
+  margin-bottom: 24px;
+}
+
+.fallback-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3d4536;
+  margin-bottom: 28px;
+}
+
+.fallback-btn {
+  margin-top: 10px;
+  background: #2f6b3a;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.fallback-btn.ghost {
+  background: transparent;
+  color: #2f6b3a;
+  border: 1px solid #2f6b3a;
+}
