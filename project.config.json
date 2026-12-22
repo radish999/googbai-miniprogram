@@ -1,7 +1,11 @@
 {
-  "description": "Googbai 小程序 - 嵌入 googbai.baby",
+  "description": "Daily English 口语练习小程序 - 原生页面 + 云端课程数据 + 云存储音频",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "scripts" },
+      { "type": "folder", "value": "cloudfunctions" },
+      { "type": "file", "value": "cloudbaserc.json" }
+    ],
     "include": []
   },
   "setting": {
@@ -40,6 +44,7 @@
     }
   },
   "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
   "libVersion": "3.5.5",
   "appid": "wx67f5b81d690dc023",
   "projectname": "googbai-miniprogram",

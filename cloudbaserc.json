@@ -1,0 +1,11 @@
+{
+  "envId": "exciting-lemming-d3ed9nj3fc0fe9f",
+  "functions": [
+    {
+      "name": "getLessons",
+      "timeout": 10,
+      "runtime": "Nodejs18.15",
+      "installDependency": false
+    }
+  ]
+}

@@ -1,21 +1,53 @@
-<web-view
-  wx:if="{{url && !failed}}"
-  src="{{url}}"
-  bindmessage="onMessage"
-  bindload="onWebViewLoad"
-  binderror="onError"
-></web-view>
-
-<view wx:else class="fallback">
-  <view class="fallback-title">页面暂时无法打开</view>
-  <view class="fallback-desc">{{errorMessage}}</view>
-  <view class="fallback-steps">
-    <text>请确认：</text>
-    <text>1. 公众平台已添加业务域名 googbai.baby</text>
-    <text>2. 域名已完成 ICP 备案（海外域名通常无法添加）</text>
-    <text>3. 校验文件已放到网站根目录</text>
-    <text>4. 开发者工具调试时可关闭「校验合法域名」</text>
+<view class="page home" wx:if="{{lesson}}">
+  <view class="brand-row">
+    <view class="brand-mark"><text>D</text><text class="brand-strong">E</text></view>
+    <view class="brand-text">DAILY ENGLISH<text class="brand-sub">18:00</text></view>
+    <view class="live"><view class="live-dot" />每天 18:00 发布</view>
   </view>
-  <button class="fallback-btn" bindtap="retry">重试</button>
-  <button class="fallback-btn ghost" bindtap="copyLink">复制网站链接</button>
+
+  <view class="hero card">
+    <view class="eyebrow">ISSUE {{lesson.date}} / SPEAKING</view>
+    <view class="hero-title">{{lesson.chineseTitle || lesson.title}}</view>
+    <view class="hero-en" lang="en">{{lesson.title}}</view>
+    <view class="hero-context">{{lesson.scenario}}</view>
+    <view class="hero-meta">
+      <text>{{lesson.minutes}} 分钟</text>
+      <text>{{lesson.level}}</text>
+      <text>你是 {{lesson.role}}</text>
+    </view>
+    <view class="hero-actions">
+      <button class="primary-btn" bindtap="goLesson">开始今天的练习</button>
+    </view>
+  </view>
+
+  <view class="progress-card card">
+    <view class="progress-head">
+      <text class="progress-label">今日进度</text>
+      <text class="progress-count">{{completedCount}} / {{taskCount}}</text>
+    </view>
+    <view class="progress-track"><view class="progress-fill" style="width:{{progressPercent}}%" /></view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">今天要会说</view>
+    <button class="ghost-btn small" bindtap="toggleChinese">{{hideChinese ? '显示中文' : '隐藏中文'}}</button>
+  </view>
+  <view class="phrase-list">
+    <view class="phrase-card card" wx:for="{{lesson.phrases}}" wx:key="english">
+      <text class="phrase-index">0{{index + 1}}</text>
+      <view class="phrase-body">
+        <view class="phrase-en" lang="en">{{item.english}}</view>
+        <view class="phrase-cn" wx:if="{{!hideChinese}}">{{item.chinese}}</view>
+      </view>
+      <view class="play-btn" data-index="{{index}}" bindtap="togglePhrase">{{playingPhrase === index ? '■' : '▶'}}</view>
+    </view>
+  </view>
+
+  <view class="archive-entry card" bindtap="goArchive">
+    <view>
+      <view class="archive-title">浏览全部往期</view>
+      <view class="muted">{{lesson.date}} · 共 {{totalCount}} 期口语练习</view>
+    </view>
+    <text class="archive-arrow">›</text>
+  </view>
 </view>

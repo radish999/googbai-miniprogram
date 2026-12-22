@@ -1,0 +1,127 @@
+<view class="page lesson-page" wx:if="{{lesson}}">
+  <view class="lesson-head">
+    <view class="eyebrow">ISSUE {{lesson.date}} / {{lesson.level}}</view>
+    <view class="lesson-title">{{lesson.chineseTitle || lesson.title}}</view>
+    <view class="lesson-en" lang="en">{{lesson.title}}</view>
+    <view class="lesson-meta">
+      <text>{{lesson.minutes}} 分钟</text>
+      <text>你是 {{lesson.role}}</text>
+      <text>对方 {{lesson.partner}}</text>
+    </view>
+    <view class="progress-line">
+      <view class="progress-track"><view class="progress-fill" style="width:{{progressPercent}}%" /></view>
+      <text class="progress-count">{{completedCount}}/{{taskCount}}</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'conversation' ? 'active' : ''}}" data-tab="conversation" bindtap="switchTab">对话</view>
+    <view class="tab {{activeTab === 'practice' ? 'active' : ''}}" data-tab="practice" bindtap="switchTab">练习</view>
+    <view class="tab {{activeTab === 'bbc' ? 'active' : ''}}" data-tab="bbc" bindtap="switchTab">BBC</view>
+  </view>
+
+  <!-- 对话 tab -->
+  <view wx:if="{{activeTab === 'conversation'}}" class="tab-content">
+    <view class="dialogue-player card">
+      <view class="player-head">
+        <view>
+          <view class="eyebrow">FULL DIALOGUE</view>
+          <view class="player-title">分角色朗读</view>
+        </view>
+        <button class="rate-btn" bindtap="changeRate">{{rates[rateIndex]}}x</button>
+      </view>
+      <button class="primary-btn play-all" bindtap="playDialogue">{{playingDialogue ? '暂停朗读' : '播放完整对话'}}</button>
+      <view class="dialogue-current" wx:if="{{activeTurn >= 0}}">
+        <text class="speaker">{{lesson.dialogue[activeTurn].speaker}}</text>
+        <text class="line" lang="en">{{lesson.dialogue[activeTurn].line}}</text>
+      </view>
+      <view class="muted dialogue-note">逐句精听：点下面任意一句单独播放</view>
+    </view>
+
+    <view class="section-title">逐句精听</view>
+    <view class="dialogue-list">
+      <view
+        class="dialogue-row card {{activeTurn === index ? 'active' : ''}}"
+        wx:for="{{lesson.dialogue}}"
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="playSingleTurn"
+      >
+        <view class="dialogue-meta">
+          <text class="speaker-tag">{{item.speaker}}</text>
+          <text class="line-num">{{index + 1}}</text>
+        </view>
+        <view class="dialogue-line" lang="en">{{item.line}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 练习 tab -->
+  <view wx:if="{{activeTab === 'practice'}}" class="tab-content">
+    <view class="section-head">
+      <view class="section-title">今天要会说</view>
+      <button class="ghost-btn small" bindtap="toggleChinese">{{hideChinese ? '显示中文' : '隐藏中文'}}</button>
+    </view>
+    <view class="phrase-list">
+      <view class="phrase-card card" wx:for="{{lesson.phrases}}" wx:key="english">
+        <text class="phrase-index">0{{index + 1}}</text>
+        <view class="phrase-body">
+          <view class="phrase-en" lang="en">{{item.english}}</view>
+          <view class="phrase-cn" wx:if="{{!hideChinese}}">{{item.chinese}}</view>
+        </view>
+        <view class="play-btn" data-index="{{index}}" bindtap="togglePhrase">{{playingPhrase === index ? '■' : '▶'}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">开始对话</view>
+    <view class="muted roleplay-intro">对方是 {{lesson.partner}}。先听问题，再自己回答，最后点停止录音。</view>
+    <view class="prompt-list">
+      <view class="prompt-card card" wx:for="{{lesson.prompts}}" wx:key="index">
+        <view class="prompt-head">
+          <text class="speaker-tag">{{item.speaker}}</text>
+          <view class="play-btn small" data-index="{{index}}" bindtap="playPrompt">▶</view>
+        </view>
+        <view class="prompt-line" lang="en">{{item.line}}</view>
+        <view class="prompt-cue">提示：{{item.cue}}</view>
+        <button
+          class="record-btn {{recordingPrompt === index ? 'recording' : ''}}"
+          data-index="{{index}}"
+          bindtap="toggleRecord"
+        >{{recordingPrompt === index ? '■ 停止录音' : '● 回答第 ' + (index + 1) + ' 轮'}}</button>
+      </view>
+    </view>
+
+    <view class="review-card">
+      <view class="eyebrow">RECALL CHALLENGE</view>
+      <view class="review-title">最后不看提示</view>
+      <view class="review-text">{{lesson.review}}</view>
+      <view class="pronunciation-box">
+        <text class="pronunciation-label">发音重点：{{lesson.pronunciation.title}}</text>
+        <text class="pronunciation-example" lang="en">{{lesson.pronunciation.example}}</text>
+        <text class="muted">{{lesson.pronunciation.note}}</text>
+        <button class="ghost-btn small" bindtap="playPronunciation">▶ 听发音示例</button>
+      </view>
+      <button
+        class="record-btn {{recordingReview ? 'recording' : ''}}"
+        data-index="review"
+        bindtap="toggleRecord"
+      >{{recordingReview ? '■ 停止录音' : '● 完成最终复述'}}</button>
+      <button class="primary-btn finish-btn" bindtap="finishReview">完成今日练习</button>
+    </view>
+  </view>
+
+  <!-- BBC tab -->
+  <view wx:if="{{activeTab === 'bbc'}}" class="tab-content">
+    <view class="bbc-card card">
+      <view class="eyebrow">BBC LEARNING ENGLISH</view>
+      <view class="bbc-title">BBC 今日一课</view>
+      <view class="muted">听一遍抓主旨，第二遍再记表达。视频需在浏览器打开。</view>
+      <view class="bbc-drill">
+        <view class="drill-row"><text>1</text><view>第一遍：不看字幕，用一句英语概括主题。</view></view>
+        <view class="drill-row"><text>2</text><view>第二遍：记下两个观点或例子。</view></view>
+        <view class="drill-row"><text>3</text><view>说 30 秒：What do you think about today's topic?</view></view>
+      </view>
+      <button class="ghost-btn" bindtap="openBbc">打开 BBC 6 Minute English 官网 ›</button>
+    </view>
+  </view>
+</view>

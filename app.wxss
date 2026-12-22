@@ -1,4 +1,69 @@
 page {
-  height: 100%;
-  background: #ffffff;
+  --ink: #1f241c;
+  --muted: #696e62;
+  --paper: #f3f1e8;
+  --card: #ffffff;
+  --green: #2f6b3a;
+  --green-soft: #e6efe4;
+  --line: #dcd9cc;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 28px 0 14px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.primary-btn {
+  background: var(--green);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+}
+
+.primary-btn::after {
+  border: none;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.ghost-btn::after {
+  border: none;
 }

@@ -1,14 +1,34 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/archive/archive",
+    "pages/lesson/lesson",
+    "pages/diagnose/diagnose"
   ],
   "window": {
-    "navigationBarTitleText": "Googbai",
+    "navigationBarTitleText": "Daily English",
     "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#ffffff",
+    "backgroundColor": "#f3f1e8",
     "backgroundTextStyle": "dark"
   },
+  "tabBar": {
+    "color": "#7a7e73",
+    "selectedColor": "#2f6b3a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/archive/archive",
+        "text": "往期"
+      }
+    ]
+  },
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json"
 }
